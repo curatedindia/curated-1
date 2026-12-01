@@ -1,5 +1,4 @@
 import React from 'react';
-import { ShieldAlert, ArrowRight } from 'lucide-react';
 import CuratedLogo from './CuratedLogo';
 
 const InstagramIcon = ({ size = 15, color = 'currentColor' }) => (
@@ -35,95 +34,29 @@ export default function Footer({ onOpenPolicy }) {
           gap: '40px',
           marginBottom: '48px'
         }}>
-          {/* Col 1: HIGHLIGHTED NO REFUND • NO RETURN POLICY CARD */}
-          <div style={{
-            backgroundColor: '#18181B',
-            border: '1px solid #3F3F46',
-            borderRadius: '0px',
-            padding: '24px',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between'
-          }}>
-            <div>
-              <div style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                backgroundColor: '#FFFFFF',
-                color: '#121212',
-                fontSize: '10px',
-                fontFamily: 'var(--font-subheading)',
-                fontWeight: 800,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                padding: '3px 8px',
-                marginBottom: '12px'
-              }}>
-                <ShieldAlert size={12} color="#121212" />
-                <span>POLICY NOTICE</span>
-              </div>
-
-              <h4 style={{
+          {/* Col 1: NO REFUND • NO RETURN POLICY */}
+          <div>
+            <button
+              onClick={() => onOpenPolicy && onOpenPolicy('no-return')}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                minHeight: 'auto',
+                justifyContent: 'flex-start',
+                textAlign: 'left',
                 fontSize: '14px',
                 fontFamily: 'var(--font-heading)',
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
                 color: '#FFFFFF',
-                marginBottom: '10px',
                 fontWeight: 800,
-                lineHeight: 1.3
-              }}>
-                NO REFUND • NO RETURN POLICY
-              </h4>
-
-              <p style={{
-                fontSize: '12.5px',
-                lineHeight: 1.6,
-                color: '#D4D4D8',
-                marginBottom: '12px'
-              }}>
-                All pieces on CURATED are genuine 1-of-1 archival &amp; curated garments. Due to the exclusive one-of-one nature of our inventory, <strong>all sales are strictly final</strong>.
-              </p>
-
-              <div style={{
-                borderTop: '1px solid #27272A',
-                paddingTop: '10px',
-                fontSize: '11.5px',
-                color: '#A1A1AA',
-                lineHeight: 1.5
-              }}>
-                All sales are final at payment. There are <strong>no returns, no refunds, no exchanges, and no store credit</strong>.
-              </div>
-            </div>
-
-            {onOpenPolicy && (
-              <button
-                onClick={() => onOpenPolicy('no-return')}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#FFFFFF',
-                  padding: 0,
-                  marginTop: '16px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'flex-start',
-                  minHeight: 'auto',
-                  gap: '6px',
-                  fontSize: '11.5px',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  fontFamily: 'var(--font-btn)',
-                  cursor: 'pointer',
-                  textTransform: 'uppercase',
-                  textDecoration: 'underline'
-                }}
-              >
-                <span>Read Full Policy</span>
-                <ArrowRight size={13} />
-              </button>
-            )}
+                lineHeight: 1.3,
+                cursor: onOpenPolicy ? 'pointer' : 'default'
+              }}
+            >
+              NO REFUND • NO RETURN POLICY
+            </button>
           </div>
 
           {/* Col 2: Policies (in exact document order 01–04) */}
