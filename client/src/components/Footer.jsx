@@ -31,8 +31,7 @@ export default function Footer({ onOpenPolicy }) {
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '40px',
-          marginBottom: '48px'
+          gap: '40px'
         }}>
           {/* Col 1: NO REFUND • NO RETURN POLICY */}
           <div>
@@ -97,34 +96,14 @@ export default function Footer({ onOpenPolicy }) {
                   {policy.label}
                 </button>
               ))}
-              <a href="mailto:hello.curatedindia@gmail.com" style={{ color: '#FFFFFF', textDecoration: 'none', fontSize: '12px', marginTop: '6px' }}>
-                hello.curatedindia@gmail.com
-              </a>
-              <span style={{ color: '#71717A', fontSize: '12px' }}>
-                Prepaid Shipping Across India
-              </span>
             </div>
           </div>
 
           {/* Col 3: Brand Identity & Social */}
           <div>
-            <div style={{ marginBottom: '10px' }}>
+            <div style={{ marginBottom: '14px' }}>
               <CuratedLogo size={28} hangerSize={18} showText={true} textColor="#FFFFFF" textSize="20px" />
             </div>
-            <p style={{
-              fontSize: '10.5px',
-              fontFamily: 'var(--font-subheading)',
-              color: '#E4E4E7',
-              fontWeight: 700,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              marginBottom: '10px'
-            }}>
-              SEARCHED • FILTERED • QUALITY CHECKED • HANDPICKED
-            </p>
-            <p style={{ fontSize: '13px', lineHeight: 1.6, color: '#A1A1AA', marginBottom: '18px' }}>
-              We search everywhere so our customers don't have to. Real garments, transparent condition grading, and honest 1-of-1 curation.
-            </p>
             <div style={{ display: 'flex', gap: '10px' }}>
               <a
                 href="https://instagram.com"
@@ -149,32 +128,6 @@ export default function Footer({ onOpenPolicy }) {
                 <span>Instagram</span>
               </a>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom Supporting Copyright Bar */}
-        <div style={{
-          borderTop: '1px solid #27272A',
-          paddingTop: '24px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '12px',
-          fontSize: '12px',
-          color: '#71717A'
-        }}>
-          <div>
-            &copy; {new Date().getFullYear()} CURATED. All rights reserved.
-          </div>
-          <div style={{ display: 'flex', gap: '18px', alignItems: 'center' }}>
-            <span>UPI / Cards / Net Banking</span>
-            <span>•</span>
-            <span>10-Minute Hold Lock</span>
-            <span>•</span>
-            <span style={{ color: '#FFFFFF', fontWeight: 600 }}>Strict No Return / No Refund</span>
-            <span>•</span>
-            <span>Zero Overselling</span>
           </div>
         </div>
       </div>
