@@ -10,12 +10,14 @@ const InstagramIcon = ({ size = 15, color = 'currentColor' }) => (
   </svg>
 );
 
-export default function Footer({ setCurrentView, setCategoryFilter, settings, onOpenPolicy }) {
-  const navTo = (view, cat = '') => {
-    if (cat) setCategoryFilter(cat);
-    setCurrentView(view);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+const FOOTER_POLICIES = [
+  { id: 'no-return', label: 'No Return & No Refund Policy' },
+  { id: 'shipping', label: 'Shipping Policy' },
+  { id: 'terms', label: 'Terms and Conditions' },
+  { id: 'privacy', label: 'Privacy Policy' }
+];
+
+export default function Footer({ onOpenPolicy }) {
 
   return (
     <footer style={{
@@ -91,13 +93,13 @@ export default function Footer({ setCurrentView, setCategoryFilter, settings, on
                 color: '#A1A1AA',
                 lineHeight: 1.5
               }}>
-                Damaged transit exceptions are reviewed strictly within <strong>48 hours of delivery</strong> with unboxing proof.
+                All sales are final at payment. There are <strong>no returns, no refunds, no exchanges, and no store credit</strong>.
               </div>
             </div>
 
             {onOpenPolicy && (
               <button
-                onClick={onOpenPolicy}
+                onClick={() => onOpenPolicy('no-return')}
                 style={{
                   background: 'none',
                   border: 'none',
@@ -106,6 +108,8 @@ export default function Footer({ setCurrentView, setCategoryFilter, settings, on
                   marginTop: '16px',
                   display: 'inline-flex',
                   alignItems: 'center',
+                  justifyContent: 'flex-start',
+                  minHeight: 'auto',
                   gap: '6px',
                   fontSize: '11.5px',
                   fontWeight: 700,
@@ -122,7 +126,7 @@ export default function Footer({ setCurrentView, setCategoryFilter, settings, on
             )}
           </div>
 
-          {/* Col 2: Information & Customer Care */}
+          {/* Col 2: Policies (in exact document order 01–04) */}
           <div>
             <h4 style={{
               fontSize: '13px',
@@ -133,54 +137,38 @@ export default function Footer({ setCurrentView, setCategoryFilter, settings, on
               marginBottom: '14px',
               fontWeight: 800
             }}>
-              INFORMATION
+              POLICIES
             </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px' }}>
-              <button
-                onClick={() => navTo('about')}
-                style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', color: '#A1A1AA', cursor: 'pointer', fontFamily: 'var(--font-body)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = '#FFFFFF'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = '#A1A1AA'; }}
-              >
-                About CURATED
-              </button>
-              <button
-                onClick={() => navTo('shop')}
-                style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', color: '#A1A1AA', cursor: 'pointer', fontFamily: 'var(--font-body)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = '#FFFFFF'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = '#A1A1AA'; }}
-              >
-                Shop All Pieces
-              </button>
-              <button
-                onClick={() => navTo('new-drops')}
-                style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', color: '#A1A1AA', cursor: 'pointer', fontFamily: 'var(--font-body)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = '#FFFFFF'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = '#A1A1AA'; }}
-              >
-                New Drops
-              </button>
-              <button
-                onClick={() => navTo('track-order')}
-                style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', color: '#A1A1AA', cursor: 'pointer', fontFamily: 'var(--font-body)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = '#FFFFFF'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = '#A1A1AA'; }}
-              >
-                Track Order
-              </button>
-              <button
-                onClick={() => navTo('contact')}
-                style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', color: '#A1A1AA', cursor: 'pointer', fontFamily: 'var(--font-body)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = '#FFFFFF'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = '#A1A1AA'; }}
-              >
-                Contact &amp; Concierge
-              </button>
-              <a href="mailto:hello.curatedindia@gmail.com" style={{ color: '#FFFFFF', textDecoration: 'none', fontSize: '12px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '10px', fontSize: '13px' }}>
+              {FOOTER_POLICIES.map((policy) => (
+                <button
+                  key={policy.id}
+                  onClick={() => onOpenPolicy && onOpenPolicy(policy.id)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: '2px 0',
+                    minHeight: 'auto',
+                    justifyContent: 'flex-start',
+                    textAlign: 'left',
+                    color: '#A1A1AA',
+                    cursor: 'pointer',
+                    fontFamily: 'var(--font-body)',
+                    fontSize: '13px',
+                    fontWeight: 500,
+                    letterSpacing: '0.03em'
+                  }}
+                  onMouseEnter={(e) => { e.currentTarget.style.color = '#FFFFFF'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.color = '#A1A1AA'; }}
+                >
+                  {policy.label}
+                </button>
+              ))}
+              <a href="mailto:hello.curatedindia@gmail.com" style={{ color: '#FFFFFF', textDecoration: 'none', fontSize: '12px', marginTop: '6px' }}>
                 hello.curatedindia@gmail.com
               </a>
               <span style={{ color: '#71717A', fontSize: '12px' }}>
-                Prepaid Express Shipping Across India
+                Prepaid Shipping Across India
               </span>
             </div>
           </div>

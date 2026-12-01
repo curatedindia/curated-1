@@ -491,6 +491,9 @@ export default function App() {
     availableShopProducts.filter((p) => p.category_id?.toLowerCase() === catId.toLowerCase()).length;
 
   const isPolicyView = currentView.startsWith('policy-');
+  const openPolicy = (type) => {
+    setPolicyModalType(typeof type === 'string' && type ? type : 'no-return');
+  };
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-primary)' }}>
@@ -1149,7 +1152,7 @@ export default function App() {
           onAddToCart={handleAddToCart}
           onNavigateToShop={() => { setSelectedProduct(null); setCurrentView('shop'); }}
           onNavigateToNewDrops={() => { setSelectedProduct(null); setCurrentView('new-drops'); }}
-          onOpenPolicy={() => setPolicyModalType('no-return')}
+          onOpenPolicy={() => openPolicy('no-return')}
           settings={settings}
         />
       )}
@@ -1170,7 +1173,7 @@ export default function App() {
         onClose={handleCloseCheckout}
         cartItems={cartItems}
         onOrderSuccess={handleOrderSuccess}
-        onOpenPolicy={() => setPolicyModalType('no-return')}
+        onOpenPolicy={() => openPolicy('no-return')}
         settings={settings}
         authUser={authUser}
       />
@@ -1193,10 +1196,8 @@ export default function App() {
       {/* Global Footer */}
       {currentView !== 'nikhil' && (
         <Footer
-          setCurrentView={setCurrentView}
-          setCategoryFilter={setCategoryFilter}
           settings={settings}
-          onOpenPolicy={() => setPolicyModalType('no-return')}
+          onOpenPolicy={openPolicy}
         />
       )}
     </div>
