@@ -243,7 +243,7 @@ export default function ProductDetailModal({
               <span style={{ fontSize: '11px', color: 'var(--text-primary)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 {product.category_id} • {product.subcategory_id}
               </span>
-              <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
+              <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontFamily: 'var(--font-body)', fontVariantNumeric: 'tabular-nums' }}>
                 SKU: {product.sku}
               </span>
             </div>

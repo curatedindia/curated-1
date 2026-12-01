@@ -645,7 +645,7 @@ export default function OrdersView({
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', marginBottom: '6px' }}>
                         <span style={{ color: '#71717A' }}>Payment ID / Ref:</span>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <span style={{ fontFamily: 'monospace', fontWeight: 700 }}>
+                          <span style={{ fontFamily: 'var(--font-body)', fontVariantNumeric: 'tabular-nums', fontWeight: 700 }}>
                             {currentOrder.shipping_address?.razorpay_payment_id || currentOrder.gateway_id || currentOrder.shipping_address?.gateway_payment_id || currentOrder.shipping_address?.utr}
                           </span>
                           <button

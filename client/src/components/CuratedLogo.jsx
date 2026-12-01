@@ -65,7 +65,7 @@ export default function CuratedLogo({
       {showText && (
         <span
           style={{
-            fontFamily: 'var(--font-heading)',
+            fontFamily: 'var(--font-brand)',
             fontSize: textSize,
             fontWeight: 800,
             letterSpacing: '0.14em',

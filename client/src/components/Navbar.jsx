@@ -95,7 +95,7 @@ export default function Navbar({
               }}
             >
               <span style={{
-                fontFamily: 'var(--font-heading)',
+                fontFamily: 'var(--font-brand)',
                 fontSize: 'clamp(20px, 4.5vw, 24px)',
                 fontWeight: 800,
                 letterSpacing: '0.14em',

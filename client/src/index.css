@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 :root {
   /* ========================================================
      CRYSTAL WHITE & MATTE BLACK AESTHETIC DESIGN SYSTEM
@@ -83,11 +88,11 @@
   --accent-red-bg: rgba(220, 38, 38, 0.08);
 
   /* Typography Hierarchy */
-  --font-heading: 'Bricolage Grotesque', sans-serif;
-  --font-display: 'Bricolage Grotesque', sans-serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-subheading: 'Karla', sans-serif;
-  --font-btn: 'Karla', sans-serif;
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-subheading: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-btn: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-brand: 'Bricolage Grotesque', sans-serif;
 
   /* Sharp Geometric Streetwear Radius */
@@ -117,11 +122,15 @@ html, body {
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 15px;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  line-height: 1.55;
+  letter-spacing: -0.011em;
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+code, kbd, pre, samp {
+  font-family: var(--font-body);
 }
 
 /* Custom Scrollbar */
@@ -144,7 +153,7 @@ html, body {
 h1, h2, h3, h4, .font-heading {
   font-family: var(--font-heading);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
   text-transform: uppercase;
 }

@@ -357,7 +357,7 @@ export default function CheckoutPage({ onBackToShop, onOrderPlaced, settings, ca
                   <Clock size={15} color="#FFFFFF" />
                   <span style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.08em' }}>ATOMIC HOLD ACTIVE</span>
                 </div>
-                <div style={{ fontSize: '15px', fontWeight: 800, fontFamily: 'monospace' }}>
+                <div style={{ fontSize: '15px', fontWeight: 800, fontFamily: 'var(--font-body)', fontVariantNumeric: 'tabular-nums' }}>
                   {formatTimer(holdSecondsLeft)}
                 </div>
               </div>

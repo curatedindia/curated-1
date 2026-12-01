@@ -92,7 +92,7 @@ export default function AboutView({ onExploreShop }) {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                  <span style={{ fontSize: '20px', fontWeight: 800, color: 'var(--sage-light)', fontFamily: 'var(--font-brand)' }}>
+                  <span style={{ fontSize: '20px', fontWeight: 800, color: 'var(--sage-light)', fontFamily: 'var(--font-heading)' }}>
                     {st.num}
                   </span>
                   <div style={{ padding: '8px', backgroundColor: 'var(--bg-surface)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)' }}>

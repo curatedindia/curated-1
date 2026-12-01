@@ -270,7 +270,7 @@ export default function CheckoutModal({
                   <div style={{ fontSize: '11px', color: 'rgba(255, 255, 255, 0.75)' }}>Piece held exclusively for you</div>
                 </div>
               </div>
-              <div style={{ fontSize: '18px', fontWeight: 800, color: '#FFFFFF', fontFamily: 'monospace' }}>
+              <div style={{ fontSize: '18px', fontWeight: 800, color: '#FFFFFF', fontFamily: 'var(--font-body)', fontVariantNumeric: 'tabular-nums' }}>
                 {formatTimer(holdSecondsLeft)}
               </div>
             </div>
@@ -413,7 +413,7 @@ export default function CheckoutModal({
           <div style={{ padding: '36px 24px', textAlign: 'center' }}>
             <CheckCircle size={56} color="var(--sage-primary)" style={{ margin: '0 auto 16px' }} />
             <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '6px' }}>ORDER CONFIRMED</h2>
-            <div style={{ fontSize: '14px', color: 'var(--sage-primary)', fontWeight: 700, fontFamily: 'monospace', marginBottom: '16px' }}>
+            <div style={{ fontSize: '14px', color: 'var(--sage-primary)', fontWeight: 700, fontFamily: 'var(--font-body)', fontVariantNumeric: 'tabular-nums', marginBottom: '16px' }}>
               ORDER #{currentOrder.order_number}
             </div>
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: '420px', margin: '0 auto 24px' }}>
